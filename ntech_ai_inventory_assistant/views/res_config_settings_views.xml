@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form_ntech_ai" model="ir.ui.view">
+        <field name="name">res.config.settings.form.ntech.ai</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="priority" eval="40"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="AI Assistant" string="AI Assistant" name="ntech_ai_inventory_assistant" groups="base.group_system">
+                    <block title="AI Assistant" name="ntech_ai_block">
+                        <setting string="AI Provider"
+                                 help="Offline uses a keyword router and needs no internet. Choose an API to let a real model read the question.">
+                            <field name="ntech_ai_provider"/>
+                        </setting>
+                        <setting string="Connection" invisible="ntech_ai_provider != 'openai'"
+                                 help="Any OpenAI compatible endpoint: OpenAI, Groq, OpenRouter, or a local Ollama server.">
+                            <div class="content-group">
+                                <div class="row mt8">
+                                    <label for="ntech_ai_api_key" class="col-lg-4 o_light_label"/>
+                                    <field name="ntech_ai_api_key" password="True" placeholder="sk-..."/>
+                                </div>
+                                <div class="row mt8">
+                                    <label for="ntech_ai_base_url" class="col-lg-4 o_light_label"/>
+                                    <field name="ntech_ai_base_url"/>
+                                </div>
+                                <div class="row mt8">
+                                    <label for="ntech_ai_model" class="col-lg-4 o_light_label"/>
+                                    <field name="ntech_ai_model"/>
+                                </div>
+                                <div class="row mt8">
+                                    <label for="ntech_ai_timeout" class="col-lg-4 o_light_label"/>
+                                    <field name="ntech_ai_timeout"/>
+                                </div>
+                                <div class="row mt8">
+                                    <label for="ntech_ai_narrate" class="col-lg-4 o_light_label"/>
+                                    <field name="ntech_ai_narrate"/>
+                                </div>
+                                <div class="mt8">
+                                    <button name="action_ntech_ai_test_connection" type="object"
+                                            string="Test connection" class="btn-link"/>
+                                </div>
+                            </div>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="ntech_ai_config_settings_action" model="ir.actions.act_window">
+        <field name="name">AI Assistant Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'module': 'ntech_ai_inventory_assistant', 'bin_size': False}</field>
+    </record>
+
+</odoo>

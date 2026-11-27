@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="ntech_ai_message_view_list" model="ir.ui.view">
+        <field name="name">ntech.ai.message.list</field>
+        <field name="model">ntech.ai.message</field>
+        <field name="arch" type="xml">
+            <list string="AI Questions">
+                <field name="create_date" string="Asked on"/>
+                <field name="product_tmpl_id"/>
+                <field name="question"/>
+                <field name="tool_label" string="Tool"/>
+                <field name="value" sum="Total"/>
+                <field name="value_label" string="Meaning"/>
+                <field name="provider" widget="badge"
+                       decoration-success="provider == 'openai'"
+                       decoration-info="provider == 'offline'"/>
+                <field name="response_ms" optional="hide"/>
+                <field name="user_id" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="ntech_ai_message_view_form" model="ir.ui.view">
+        <field name="name">ntech.ai.message.form</field>
+        <field name="model">ntech.ai.message</field>
+        <field name="arch" type="xml">
+            <form string="AI Question">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="product_tmpl_id"/>
+                            <field name="question"/>
+                            <field name="tool_label"/>
+                            <field name="tool" groups="base.group_no_one"/>
+                        </group>
+                        <group>
+                            <field name="value"/>
+                            <field name="value_label"/>
+                            <field name="unit"/>
+                            <field name="provider"/>
+                            <field name="response_ms"/>
+                            <field name="user_id"/>
+                        </group>
+                    </group>
+                    <field name="answer" readonly="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="ntech_ai_message_view_search" model="ir.ui.view">
+        <field name="name">ntech.ai.message.search</field>
+        <field name="model">ntech.ai.message</field>
+        <field name="arch" type="xml">
+            <search string="AI Questions">
+                <field name="question"/>
+                <field name="product_tmpl_id"/>
+                <filter name="filter_openai" string="Answered with LLM" domain="[('provider', '=', 'openai')]"/>
+                <filter name="filter_offline" string="Answered offline" domain="[('provider', '=', 'offline')]"/>
+                <group>
+                    <filter name="group_product" string="Product" context="{'group_by': 'product_tmpl_id'}"/>
+                    <filter name="group_tool" string="Tool" context="{'group_by': 'tool_label'}"/>
+                    <filter name="group_user" string="User" context="{'group_by': 'user_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="ntech_ai_message_action" model="ir.actions.act_window">
+        <field name="name">AI Questions</field>
+        <field name="res_model">ntech.ai.message</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No question asked yet</p>
+            <p>Open any product, go to the <b>AI Assistant</b> tab and ask something
+               like "how many do we have in stock?". Every exchange is logged here.</p>
+        </field>
+    </record>
+
+</odoo>

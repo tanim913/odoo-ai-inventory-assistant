@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="ntech_ai_product_action" model="ir.actions.act_window">
+        <field name="name">Products</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="domain">[('is_storable', '=', True)]</field>
+    </record>
+
+
+    <record id="ntech_ai_load_demo_action" model="ir.actions.server">
+        <field name="name">Load Masterclass Demo Data</field>
+        <field name="model_id" ref="model_ntech_ai_demo"/>
+        <field name="state">code</field>
+        <field name="code">action = env['ntech.ai.demo'].action_load_demo_data()</field>
+    </record>
+
+    <menuitem id="ntech_ai_root_menu" name="AI Assistant" web_icon="ntech_ai_inventory_assistant,static/description/icon.png" sequence="6"/>
+    <menuitem id="ntech_ai_product_menu" name="Ask a Product" parent="ntech_ai_root_menu"
+              action="ntech_ai_product_action" sequence="10"/>
+    <menuitem id="ntech_ai_message_menu" name="Question Log" parent="ntech_ai_root_menu"
+              action="ntech_ai_message_action" sequence="20"/>
+    <menuitem id="ntech_ai_config_menu" name="Configuration" parent="ntech_ai_root_menu"
+              sequence="90" groups="base.group_system"/>
+    <menuitem id="ntech_ai_settings_menu" name="Settings" parent="ntech_ai_config_menu"
+              action="ntech_ai_config_settings_action" sequence="10" groups="base.group_system"/>
+
+    <menuitem id="ntech_ai_demo_menu" name="Load Demo Data" parent="ntech_ai_config_menu"
+              action="ntech_ai_load_demo_action" sequence="20" groups="base.group_system"/>
+
+</odoo>

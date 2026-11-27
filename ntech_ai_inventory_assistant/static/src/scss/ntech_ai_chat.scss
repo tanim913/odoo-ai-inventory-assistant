@@ -1,0 +1,216 @@
+.ntech_ai_chat {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border: 1px solid var(--o-gray-300, #dee2e6);
+    border-radius: 10px;
+    padding: 12px;
+    background: var(--o-view-background-color, #fff);
+    max-width: 900px;
+
+    .ntech_ai_chat_head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--o-gray-200, #e9ecef);
+        padding-bottom: 8px;
+    }
+
+    .ntech_ai_chat_title {
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .ntech_ai_dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #17a2b8;
+        display: inline-block;
+    }
+
+    .ntech_ai_chat_thread {
+        min-height: 180px;
+        max-height: 420px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 4px 2px;
+    }
+
+    .ntech_ai_chat_empty {
+        text-align: center;
+        color: var(--o-gray-600, #6c757d);
+        padding: 24px 12px;
+
+        .ntech_ai_chat_empty_title {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+    }
+
+    .ntech_ai_msg {
+        display: flex;
+
+        &.ntech_ai_msg_user {
+            justify-content: flex-end;
+        }
+    }
+
+    .ntech_ai_bubble {
+        max-width: 88%;
+        padding: 10px 12px;
+        border-radius: 12px;
+        background: var(--o-gray-100, #f8f9fa);
+        border: 1px solid var(--o-gray-200, #e9ecef);
+        white-space: pre-wrap;
+    }
+
+    .ntech_ai_msg_user .ntech_ai_bubble {
+        background: #714b67;
+        border-color: #714b67;
+        color: #fff;
+    }
+
+    .ntech_ai_meta {
+        margin-top: 6px;
+        font-size: 11px;
+        color: var(--o-gray-600, #6c757d);
+    }
+
+    .ntech_ai_chat_chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .ntech_ai_chip {
+        border: 1px solid var(--o-gray-300, #dee2e6);
+        background: transparent;
+        border-radius: 999px;
+        padding: 3px 10px;
+        font-size: 12px;
+        cursor: pointer;
+
+        &:hover {
+            background: var(--o-gray-100, #f1f1f1);
+        }
+    }
+
+    .ntech_ai_chat_input {
+        display: flex;
+        gap: 6px;
+        align-items: flex-start;
+
+        textarea {
+            resize: vertical;
+            min-height: 38px;
+        }
+    }
+
+    .ntech_ai_chat_hint {
+        font-size: 12px;
+        color: #b58105;
+    }
+
+    .ntech_ai_typing span {
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        margin-right: 3px;
+        border-radius: 50%;
+        background: var(--o-gray-500, #adb5bd);
+        animation: ntech-ai-blink 1.2s infinite ease-in-out;
+
+        &:nth-child(2) { animation-delay: 0.2s; }
+        &:nth-child(3) { animation-delay: 0.4s; }
+    }
+}
+
+@keyframes ntech-ai-blink {
+    0%, 80%, 100% { opacity: 0.2; }
+    40% { opacity: 1; }
+}
+
+// Answer card produced server side by ntech.ai.assistant.render()
+.ntech_ai_answer {
+    .ntech_ai_answer_head {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--o-gray-600, #6c757d);
+    }
+
+    .ntech_ai_answer_value {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+
+        span {
+            font-size: 26px;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        small {
+            color: var(--o-gray-600, #6c757d);
+        }
+    }
+
+    .ntech_ai_answer_headline {
+        margin: 6px 0 8px;
+    }
+
+    .ntech_ai_answer_table {
+        width: 100%;
+        border-collapse: collapse;
+
+        td {
+            padding: 3px 0;
+            border-bottom: 1px dashed var(--o-gray-200, #e9ecef);
+        }
+
+        td:last-child {
+            text-align: right;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+    }
+
+    .ntech_ai_answer_explain {
+        margin-top: 8px;
+        font-size: 11px;
+        color: var(--o-gray-600, #6c757d);
+        font-style: italic;
+    }
+
+    &.ntech_ai_answer_danger .ntech_ai_answer_value span { color: #d9534f; }
+    &.ntech_ai_answer_warning .ntech_ai_answer_value span { color: #b58105; }
+    &.ntech_ai_answer_success .ntech_ai_answer_value span { color: #28a745; }
+}
+
+// Answer with words only (greetings, "what can you do?")
+.ntech_ai_answer_chat {
+    .ntech_ai_answer_talk {
+        margin: 0;
+        font-size: 14px;
+    }
+
+    .ntech_ai_answer_examples {
+        margin-top: 8px;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--o-gray-600, #6c757d);
+    }
+
+    .ntech_ai_answer_samples {
+        margin: 4px 0 0;
+        padding-left: 18px;
+        font-size: 12.5px;
+        color: var(--o-gray-700, #495057);
+    }
+}

@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ntech_ai_message_user,ntech.ai.message.user,model_ntech_ai_message,base.group_user,1,0,1,0
+access_ntech_ai_message_manager,ntech.ai.message.manager,model_ntech_ai_message,stock.group_stock_manager,1,1,1,1
+access_ntech_ai_demo_admin,ntech.ai.demo.admin,model_ntech_ai_demo,base.group_system,1,1,1,1

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="ntech_ai_inventory_assistant.NtechAiChatField">
+        <div class="ntech_ai_chat">
+
+            <div class="ntech_ai_chat_head">
+                <div class="ntech_ai_chat_title">
+                    <span class="ntech_ai_dot"/> Inventory Assistant
+                </div>
+                <div class="ntech_ai_chat_status">
+                    <span t-if="state.provider === 'openai'" class="badge text-bg-success">
+                        LLM: <t t-esc="state.model"/>
+                    </span>
+                    <span t-else="" class="badge text-bg-secondary" title="No API key configured: questions are routed by keywords.">
+                        Offline mode
+                    </span>
+                </div>
+            </div>
+
+            <div class="ntech_ai_chat_thread" t-ref="thread">
+                <div t-if="!state.messages.length" class="ntech_ai_chat_empty">
+                    <div class="ntech_ai_chat_empty_title">Ask about this product in plain English</div>
+                    <div class="ntech_ai_chat_empty_text">
+                        The question is only used to pick one Odoo query. All the numbers
+                        below come from your own database.
+                    </div>
+                </div>
+
+                <t t-foreach="state.messages" t-as="message" t-key="message_index">
+                    <div t-if="message.role === 'user'" class="ntech_ai_msg ntech_ai_msg_user">
+                        <div class="ntech_ai_bubble" t-esc="message.text"/>
+                    </div>
+                    <div t-else="" class="ntech_ai_msg ntech_ai_msg_bot">
+                        <div class="ntech_ai_bubble">
+                            <div t-if="message.error" class="text-danger" t-esc="message.error"/>
+                            <t t-else="">
+                                <div t-out="message.html"/>
+                                <div class="ntech_ai_meta">
+                                    <span t-if="message.provider === 'openai'">answered with the LLM router</span>
+                                    <span t-else="">answered with the offline router</span>
+                                    <span t-if="message.ms"> · <t t-esc="message.ms"/> ms</span>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </t>
+
+                <div t-if="state.loading" class="ntech_ai_msg ntech_ai_msg_bot">
+                    <div class="ntech_ai_bubble ntech_ai_typing">
+                        <span/><span/><span/>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ntech_ai_chat_chips">
+                <t t-foreach="state.suggestions" t-as="suggestion" t-key="suggestion.tool">
+                    <button type="button" class="ntech_ai_chip"
+                            t-att-title="suggestion.question"
+                            t-on-click="() => this.useSuggestion(suggestion.question)">
+                        <t t-esc="suggestion.label"/>
+                    </button>
+                </t>
+            </div>
+
+            <div class="ntech_ai_chat_input">
+                <textarea t-ref="input"
+                          class="form-control"
+                          rows="1"
+                          placeholder="e.g. How many do we have left, and should I reorder?"
+                          t-model="state.draft"
+                          t-on-keydown="onKeydown"/>
+                <button type="button" class="btn btn-primary"
+                        t-att-disabled="state.loading"
+                        t-on-click="send">Ask</button>
+                <button type="button" class="btn btn-link"
+                        t-on-click="clear">Clear view</button>
+            </div>
+
+            <div t-if="isNewRecord" class="ntech_ai_chat_hint">
+                Save the product first: the assistant reads the real stock of a saved record.
+            </div>
+        </div>
+    </t>
+
+</templates>

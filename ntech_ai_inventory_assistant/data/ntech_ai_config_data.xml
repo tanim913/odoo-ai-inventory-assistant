@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- noupdate: these are first-install defaults only. Without it, every
+     module upgrade would overwrite the connection configured in Settings. -->
+<odoo noupdate="1">
+    <!-- Safe defaults: the module works with no internet until an API key is
+         entered in Settings > Inventory > NTech AI Assistant. -->
+    <record id="ntech_ai_param_provider" model="ir.config_parameter">
+        <field name="key">ntech_ai.provider</field>
+        <field name="value">offline</field>
+    </record>
+    <record id="ntech_ai_param_base_url" model="ir.config_parameter">
+        <field name="key">ntech_ai.base_url</field>
+        <field name="value">https://api.openai.com/v1</field>
+    </record>
+    <record id="ntech_ai_param_model" model="ir.config_parameter">
+        <field name="key">ntech_ai.model</field>
+        <field name="value">gpt-4o-mini</field>
+    </record>
+    <record id="ntech_ai_param_timeout" model="ir.config_parameter">
+        <field name="key">ntech_ai.timeout</field>
+        <field name="value">20</field>
+    </record>
+</odoo>
